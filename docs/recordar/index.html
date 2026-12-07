@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordar é Viver</title>
+<meta name="description" content="O desafio diário de novelas e músicas dos anos 70 e 80. Cinco perguntas por dia e um cartão de bom dia para mandar no WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a Sunday-afternoon auditorium show for aunties, warm, festive, very easy to read
+   IDEA a wooden 70s/80s TV set showing each question, auditorium lights counting the score
+   PICTURE the TV cabinet holding the question card; the animated bom-dia card at the end
+   COLOUR fixed retro palette: chocolate ground, mustard, orange, hot pink, cream screen
+   TYPE Righteous (70s logo lettering) + Nunito (round, big, legible)
+   LAYOUT one centred column up to 720px; TV with side knobs on laptop, knobs under the screen on phone */
+:root{color-scheme:dark;--bg:#2a140b;--wood1:#7a4322;--wood2:#4a2411;--cream:#fbe9c9;--soft:#f0d2a4;--ink:#2a140b;--orange:#ec5b24;--mustard:#f3a922;--pink:#e2457a;--green:#2f9b4b;--red:#cf3427;--screen:#fff6e3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--cream);font:19px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.stripes{height:14px;background:linear-gradient(var(--mustard) 0 33%,var(--orange) 33% 66%,var(--pink) 66%)}
+header{padding:18px max(16px,4vw) 8px;max-width:720px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(36px,7vw,52px)/1.05 Righteous,system-ui,sans-serif;margin:0;color:var(--mustard);letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--soft);font-size:17px}
+.day{font:400 20px Righteous,sans-serif;color:#fff;background:var(--orange);padding:6px 16px;border-radius:999px;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:10px max(16px,4vw) 36px}
+.tv{background:linear-gradient(160deg,var(--wood1),var(--wood2));border-radius:34px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:16px;box-shadow:0 12px 0 #160904,inset 0 2px 0 rgba(255,255,255,.18)}
+.screen{background:var(--screen);color:var(--ink);border-radius:46px/38px;padding:24px clamp(16px,4vw,30px);min-height:380px;box-shadow:inset 0 0 0 6px #1d0f08,inset 0 0 44px rgba(120,60,20,.3)}
+.side{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:8px}
+.grille{flex:1;width:42px;min-height:80px;border-radius:8px;background:repeating-linear-gradient(#3a1d0d 0 4px,transparent 4px 9px)}
+.knob{width:50px;height:50px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0bd92,#6b3d1e 70%);box-shadow:0 3px 0 #160904;position:relative}
+.knob::after{content:"";position:absolute;left:50%;top:5px;width:6px;height:18px;margin-left:-3px;background:#2a140b;border-radius:3px;transform-origin:50% 20px;transform:rotate(var(--r,0deg));transition:transform .5s}
+.lights{display:flex;gap:12px;justify-content:center;margin:24px 0 0}
+.lights i{width:24px;height:24px;border-radius:50%;background:#5a3a26;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.lights i.ok{background:var(--green)}
+.lights i.no{background:var(--red)}
+.lights i.now{background:var(--mustard);box-shadow:0 0 14px var(--mustard)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;font-size:16px;color:#8a5a36}
+.chip{font:800 16px Nunito,sans-serif;padding:3px 14px;border-radius:999px;background:var(--pink);color:#fff}
+.chip.mus{background:var(--orange)}
+.q{font:800 clamp(23px,4.2vw,28px)/1.25 Nunito,sans-serif;margin:12px 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{font:700 19px/1.3 Nunito,sans-serif;text-align:left;padding:12px 14px;min-height:58px;border-radius:16px;border:3px solid #e6cda4;background:#fff;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;font:400 18px Righteous,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--orange)}
+.opt:disabled{cursor:default}
+.opt.right{background:#dcf1df;border-color:var(--green)}
+.opt.right b{background:var(--green);color:#fff}
+.opt.wrong{background:#fadcd7;border-color:var(--red)}
+.opt.wrong b{background:var(--red);color:#fff}
+.opt.dim{opacity:.55}
+.opt:focus-visible,.btn:focus-visible,summary:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+.fact{margin-top:16px;padding:14px 16px;border-radius:16px;background:#fbeccd;font-size:18px}
+.fact strong{display:block;font:400 24px Righteous,sans-serif;color:var(--orange)}
+.fact.no strong{color:var(--red)}
+.btn{font:400 20px Righteous,sans-serif;border:0;border-radius:999px;padding:13px 26px;min-height:56px;background:var(--orange);color:#fff;cursor:pointer;box-shadow:0 5px 0 #8f300d;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f300d}
+.btn.wa{background:#1f9e50;box-shadow:0 5px 0 #0e6430}
+.btn.alt{background:var(--mustard);color:var(--ink);box-shadow:0 5px 0 #a36d0c}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.score{font:400 clamp(64px,14vw,92px)/1 Righteous,sans-serif;color:var(--orange);margin:8px 0 4px;white-space:nowrap}
+.title{font:900 25px/1.25 Nunito,sans-serif;margin:0 0 8px}
+.dots{font-size:30px;letter-spacing:4px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{background:#fbeccd;border-radius:14px;padding:10px 6px;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
+.stats b{display:block;font:400 32px/1.1 Righteous,sans-serif;color:var(--pink)}
+.next{margin:18px 0 0;font-weight:800}
+.next span{font:400 23px Righteous,sans-serif;white-space:nowrap;color:var(--orange)}
+details{margin-top:18px;background:#fbeccd;border-radius:16px;padding:4px 16px}
+summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px}
+details ol{margin:0 0 12px;padding-left:22px}
+details li{margin-bottom:8px}
+textarea{width:100%;font:16px Nunito,sans-serif;margin-top:10px;border-radius:12px;padding:10px;border:2px solid #e6cda4}
+.bd{margin-top:40px}
+h2{font:400 clamp(30px,5vw,40px)/1.05 Righteous,sans-serif;color:var(--mustard);margin:0 0 8px}
+.bd p{margin:0 0 16px;color:var(--soft)}
+.card{position:relative;max-width:520px;aspect-ratio:1;border-radius:24px;overflow:hidden;box-shadow:0 10px 0 #160904;background:#ff9b42}
+.card canvas,.card img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.note{font-size:17px;color:var(--soft);margin-top:12px;min-height:1em}
+.hint{margin-top:26px;font-size:16px;color:#c9a57a}
+footer{max-width:720px;margin:0 auto;padding:0 max(16px,4vw) 30px;font-size:15px;color:#a88660}
+@media(max-width:560px){.tv{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px;border-radius:26px}.side{flex-direction:row;padding:0 6px}.grille{height:22px;min-height:0;width:auto;background:repeating-linear-gradient(90deg,#3a1d0d 0 4px,transparent 4px 9px)}.knob{width:38px;height:38px}.knob::after{top:4px;height:13px;transform-origin:50% 15px}.screen{border-radius:30px/26px;padding:18px 14px;min-height:0}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<header>
+  <div>
+    <h1>Recordar é Viver</h1>
+    <p class="sub">Novelas e músicas dos anos 70 e 80. Cinco perguntas por dia.</p>
+  </div>
+  <div class="day" id="day">Desafio nº 1</div>
+</header>
+<main>
+  <div class="tv">
+    <div class="screen" id="screen" aria-live="polite">Carregando o programa…</div>
+    <div class="side" aria-hidden="true"><div class="grille"></div><div class="knob" id="k1"></div><div class="knob" id="k2"></div></div>
+  </div>
+  <div class="lights" id="lights" aria-hidden="true"></div>
+
+  <section class="bd" id="bd" hidden>
+    <h2>Seu bom dia está pronto</h2>
+    <p>Mande no grupo da família junto com o resultado. Quem será que acerta mais?</p>
+    <div class="card" id="card"><canvas id="cv" width="1080" height="1080" role="img" aria-label="Cartão animado de bom dia com girassóis, sol e brilhos"></canvas></div>
+    <div class="row">
+      <button class="btn wa" id="sendCard" type="button">Enviar no WhatsApp</button>
+      <button class="btn alt" id="newPhrase" type="button">Outra frase</button>
+    </div>
+    <p class="note" id="cardNote"></p>
+  </section>
+
+  <p class="hint">À meia-noite chegam perguntas novas. O desafio é o mesmo para todo mundo, então dá para comparar com a família.</p>
+</main>
+<footer>Recordar é Viver é um jogo de fã, sem ligação com emissoras ou gravadoras.</footer>
+
+<script>
+{
+// ===== Banco de perguntas: a resposta certa é SEMPRE a primeira opção (o jogo embaralha) =====
+const NOV = [
+  {q:"Em “Vale Tudo” (1988), quem matou a vilã Odete Roitman?", o:["Leila","Maria de Fátima","Heleninha","Raquel"], c:"Leila, vivida por Cássia Kis, foi a culpada. A pergunta “quem matou Odete Roitman?” parou o país no fim da novela."},
+  {q:"Quem viveu a Viúva Porcina em “Roque Santeiro” (1985)?", o:["Regina Duarte","Betty Faria","Sônia Braga","Susana Vieira"], c:"Porcina era “a viúva que foi sem nunca ter sido”. A novela foi proibida pela censura em 1975 e só foi ao ar dez anos depois."},
+  {q:"Qual era o bordão de Sinhozinho Malta, vivido por Lima Duarte em “Roque Santeiro”?", o:["“Tô certo ou tô errado?”","“Cala a boca, Magda!”","“Isso é uma vergonha!”","“Ô, louco, meu!”"], c:"Sinhozinho dizia a frase sacudindo as pulseiras, e o Brasil inteiro imitava."},
+  {q:"Em que cidade se passava “Roque Santeiro”?", o:["Asa Branca","Sucupira","Santana do Agreste","Bole-Bole"], c:"Asa Branca vivia do milagre do santo Roque, que, para surpresa geral, aparece vivo."},
+  {q:"Quem era o prefeito de Sucupira em “O Bem-Amado” (1973)?", o:["Odorico Paraguaçu","Sinhozinho Malta","Zeca Diabo","Dirceu Borboleta"], c:"Vivido por Paulo Gracindo, Odorico queria a todo custo inaugurar o cemitério. Foi a primeira novela em cores da TV brasileira."},
+  {q:"Em “Tieta” (1989), qual personagem vivia agarrada a uma caixinha misteriosa?", o:["Perpétua","Tieta","Elisa","Dona Carmosina"], c:"A beata Perpétua, vivida por Joana Fomm, só revelou o que havia na caixinha no fim da novela."},
+  {q:"Quem viveu a protagonista de “Tieta” (1989)?", o:["Betty Faria","Sônia Braga","Vera Fischer","Regina Duarte"], c:"A novela foi baseada no livro “Tieta do Agreste”, de Jorge Amado."},
+  {q:"Em “Dancin' Days” (1978), quem viveu Júlia Matos?", o:["Sônia Braga","Glória Menezes","Lídia Brondi","Malu Mader"], c:"Júlia saía da prisão e virava rainha das discotecas. A música de abertura era das Frenéticas."},
+  {q:"Qual moda “Dancin' Days” espalhou pelo Brasil?", o:["Meia de lurex com sandália","Ombreira gigante","Polaina colorida","Pochete"], c:"As meias brilhantes de lurex com sandália de salto viraram febre nas pistas de dança de 1978."},
+  {q:"Quem viveu a heroína de “Escrava Isaura” (1976)?", o:["Lucélia Santos","Sônia Braga","Elizabeth Savalla","Eva Wilma"], c:"A novela foi exibida em dezenas de países e fez de Lucélia Santos uma estrela até na China."},
+  {q:"Em “Escrava Isaura”, qual era o nome do vilão que perseguia Isaura?", o:["Leôncio","Odorico","Salomão Hayala","Sinhozinho Malta"], c:"Leôncio foi vivido por Rubens de Falco, um dos vilões mais odiados da TV."},
+  {q:"O que aconteceu com Dona Redonda em “Saramandaia” (1976)?", o:["Explodiu de tanto comer","Virou lobisomem","Saiu voando","Ficou invisível"], c:"Na cidade de Bole-Bole tudo era possível: um professor virava lobisomem e João Gibão tinha asas."},
+  {q:"Em “Guerra dos Sexos” (1983), quem fez a famosa guerra de comida no café da manhã?", o:["Fernanda Montenegro e Paulo Autran","Regina Duarte e Lima Duarte","Glória Menezes e Tarcísio Meira","Betty Faria e Reginaldo Faria"], c:"Os primos Charlô e Otávio jogavam comida um no outro, numa das cenas mais lembradas da TV."},
+  {q:"Em “O Astro” (1977), o Brasil inteiro queria saber quem matou…", o:["Salomão Hayala","Odete Roitman","Odorico Paraguaçu","Sinhozinho Malta"], c:"O mistério de Salomão Hayala foi um dos primeiros “quem matou?” a parar o país."},
+  {q:"Como se chamavam os três irmãos de “Irmãos Coragem” (1970)?", o:["João, Jerônimo e Duda","Pedro, Paulo e Tiago","Zé, Tonho e Chico","Rafael, Gabriel e Miguel"], c:"Tarcísio Meira viveu João Coragem. Foi um dos maiores sucessos do começo dos anos 70."},
+  {q:"“Ti Ti Ti” (1985) girava em torno da rivalidade entre dois…", o:["Costureiros de moda","Cantores de rádio","Prefeitos","Jogadores de futebol"], c:"Victor Valentim e Jacques Leclair, vividos por Luís Gustavo e Reginaldo Faria, disputavam o mundo da moda."},
+  {q:"Quem cantava “Modinha para Gabriela”, abertura de “Gabriela” (1975)?", o:["Gal Costa","Maria Bethânia","Elis Regina","Simone"], c:"A música é de Dorival Caymmi, e Sônia Braga viveu Gabriela, a moça do cravo e da canela."},
+  {q:"Quem compôs “Brasil”, a abertura de “Vale Tudo” na voz de Gal Costa?", o:["Cazuza","Renato Russo","Raul Seixas","Lobão"], c:"Cazuza fez a música com George Israel e Nilo Romero. Ela virou um retrato do Brasil do fim dos anos 80."},
+  {q:"Quem cantava a música de abertura de “Tieta” (1989)?", o:["Luiz Caldas","Moraes Moreira","Elba Ramalho","Fagner"], c:"Luiz Caldas é considerado um dos pais da axé music."},
+  {q:"Em qual reino imaginário se passava “Que Rei Sou Eu?” (1989)?", o:["Avilan","Pasárgada","Bole-Bole","Asa Branca"], c:"Era uma sátira da política brasileira, disfarçada de história de capa e espada."},
+  {q:"Quem eram as protagonistas de “Brega & Chique” (1987)?", o:["Marília Pêra e Glória Menezes","Regina Duarte e Susana Vieira","Fernanda Montenegro e Eva Wilma","Betty Faria e Sônia Braga"], c:"A novela brincava com o encontro entre o mundo dos ricos e o subúrbio carioca."},
+  {q:"Em “Baila Comigo” (1981), Tony Ramos viveu…", o:["Irmãos gêmeos separados ao nascer","Pai e filho","Um padre e um ladrão","Um palhaço de circo"], c:"Tony Ramos fez dois papéis ao mesmo tempo, um desafio enorme para a TV da época."},
+  {q:"Quem cantava a abertura de “Estúpido Cupido” (1976)?", o:["Celly Campello","Wanderléa","Elis Regina","Rita Lee"], c:"A novela se passava no começo dos anos 60, e a música da Celly, de 1959, voltou às paradas."},
+  {q:"Na primeira versão de “Mulheres de Areia” (1973), quem viveu as gêmeas Ruth e Raquel?", o:["Eva Wilma","Glória Pires","Regina Duarte","Dina Sfat"], c:"Em 1993 a novela ganhou nova versão, com Glória Pires no papel das gêmeas."},
+  {q:"Quem viveu “Dona Beija” na novela da TV Manchete (1986)?", o:["Maitê Proença","Lucélia Santos","Christiane Torloni","Vera Fischer"], c:"A história é inspirada numa mulher que viveu de verdade em Araxá, Minas Gerais."},
+  {q:"Qual detetive atrapalhado, vivido por Luís Gustavo, fez sucesso em “Elas por Elas” (1982)?", o:["Mário Fofoca","Zeca Diabo","Dirceu Borboleta","Sinhozinho Malta"], c:"Mário Fofoca virou um dos personagens mais queridos de Luís Gustavo."},
+  {q:"Quem cantou “Pecado Capital”, tema da novela de 1975?", o:["Paulinho da Viola","Martinho da Vila","Chico Buarque","Benito di Paula"], c:"Na novela de Janete Clair, Francisco Cuoco era Carlão, um taxista que encontra o dinheiro de um assalto."}
+];
+const MUS = [
+  {q:"Quem gravou “Como Nossos Pais” em 1976?", o:["Elis Regina","Gal Costa","Maria Bethânia","Simone"], c:"A música é de Belchior, mas a gravação de Elis no disco “Falso Brilhante” virou a mais famosa."},
+  {q:"“O Bêbado e a Equilibrista”, na voz de Elis Regina, virou hino de qual movimento?", o:["Anistia","Diretas Já","Tropicália","Jovem Guarda"], c:"A música de João Bosco e Aldir Blanc, de 1979, embalou a luta pela volta dos exilados."},
+  {q:"“Ovelha Negra”, “Mania de Você” e “Lança Perfume” são sucessos de quem?", o:["Rita Lee","Baby Consuelo","Marina Lima","Gal Costa"], c:"Rita Lee, a rainha do rock brasileiro, compôs vários desses sucessos com o marido, Roberto de Carvalho."},
+  {q:"Quem cantava “Sossego” e “Do Leme ao Pontal”?", o:["Tim Maia","Jorge Ben","Cassiano","Hyldon"], c:"Tim Maia, o Síndico, era famoso pelo vozeirão e por não aparecer em alguns shows."},
+  {q:"Quem estourou com “Menino do Rio” em 1979?", o:["Baby Consuelo","Gal Costa","Marina Lima","Rita Lee"], c:"A música é de Caetano Veloso, feita para um surfista carioca. Hoje a cantora se chama Baby do Brasil."},
+  {q:"Quem era o vocalista da Legião Urbana?", o:["Renato Russo","Dinho Ouro Preto","Paulo Ricardo","Herbert Vianna"], c:"A banda de Brasília emplacou “Tempo Perdido”, “Pais e Filhos” e “Faroeste Caboclo”, de mais de nove minutos."},
+  {q:"Quem foi o primeiro vocalista do Barão Vermelho?", o:["Cazuza","Frejat","Lobão","Lulu Santos"], c:"Cazuza cantou “Pro Dia Nascer Feliz” com o Barão antes de seguir carreira solo em 1985. Depois, Frejat assumiu os vocais."},
+  {q:"Qual banda gravou “Você Não Soube Me Amar” em 1982?", o:["Blitz","Kid Abelha","Ultraje a Rigor","RPM"], c:"A música, meio falada e meio cantada, abriu as portas para o rock brasileiro dos anos 80."},
+  {q:"Quem era o vocalista do RPM, de “Olhar 43” e “Rádio Pirata”?", o:["Paulo Ricardo","Lulu Santos","Evandro Mesquita","Roger Moreira"], c:"O disco ao vivo do RPM, de 1986, vendeu milhões de cópias."},
+  {q:"“Inútil”, aquela que diz que a gente não sabe escolher presidente, é de qual banda?", o:["Ultraje a Rigor","Blitz","Ira!","Camisa de Vênus"], c:"Lançada em 1983, a música brincava com o fato de os brasileiros não poderem votar para presidente."},
+  {q:"Quem gravou “Ursinho Blau Blau”?", o:["Absyntho","Trem da Alegria","Balão Mágico","Polegar"], c:"A banda carioca virou febre em 1983, e o refrão grudava na cabeça de crianças e adultos."},
+  {q:"Quem cantava “Sandra Rosa Madalena, a cigana”?", o:["Sidney Magal","Wando","Odair José","Fábio Jr."], c:"Magal rebolava como ninguém nos programas de auditório do fim dos anos 70."},
+  {q:"Qual cantora ficou famosa com “Conga, Conga, Conga”?", o:["Gretchen","Rita Cadillac","Xuxa","Sula Miranda"], c:"Gretchen ganhou o título de “rainha do bumbum” e era presença certa nos programas de auditório."},
+  {q:"Quem jogava bacalhau para a plateia e gritava “Terezinhaaa!”?", o:["Chacrinha","Silvio Santos","Bolinha","Raul Gil"], c:"O Velho Guerreiro também ensinava: “Na televisão, nada se cria, tudo se copia”."},
+  {q:"Quem cantou “Maluco Beleza”?", o:["Raul Seixas","Zé Ramalho","Belchior","Erasmo Carlos"], c:"Raul também fez “Gita” e “Eu Nasci Há Dez Mil Anos Atrás”, e até hoje alguém grita “toca Raul!” nos shows."},
+  {q:"“Chão de Giz” e “Admirável Gado Novo” são de qual cantor paraibano?", o:["Zé Ramalho","Fagner","Belchior","Geraldo Azevedo"], c:"Zé Ramalho nasceu em Brejo do Cruz, na Paraíba, e é primo de Elba Ramalho."},
+  {q:"“Coração de Estudante”, de Milton Nascimento, ficou ligada a qual momento do país?", o:["Diretas Já e a morte de Tancredo Neves","Copa do Mundo de 1970","Inauguração de Brasília","Plano Real"], c:"A canção de 1983 tocou na campanha das Diretas e no cortejo de Tancredo, em 1985."},
+  {q:"Roberto Carlos fez a canção “Amigo” (1977) em homenagem a quem?", o:["Erasmo Carlos","Tim Maia","Wanderléa","Ronnie Von"], c:"Roberto e Erasmo foram parceiros por mais de 60 anos, desde a Jovem Guarda."},
+  {q:"Quem cantava “Superfantástico”?", o:["Turma do Balão Mágico","Trem da Alegria","Xuxa","Menudo"], c:"A turma tinha Simony, Tob, Mike e depois Jairzinho, e foi um dos maiores sucessos infantis dos anos 80."},
+  {q:"Qual destes sucessos é da Xuxa, de 1988?", o:["“Ilariê”","“Superfantástico”","“Ursinho Blau Blau”","“Menina Veneno”"], c:"No auge do “Xou da Xuxa”, os discos da apresentadora vendiam milhões de cópias."},
+  {q:"Qual cantor romântico ganhava calcinhas das fãs nos shows e cantou “Fogo e Paixão”?", o:["Wando","Fábio Jr.","Sidney Magal","Odair José"], c:"As fãs jogavam calcinhas no palco, e Wando virou uma lenda da música romântica."},
+  {q:"Ney Matogrosso ficou famoso nos anos 70 como vocalista de qual grupo?", o:["Secos & Molhados","Mutantes","Novos Baianos","Os Incríveis"], c:"Com o rosto pintado e a voz aguda, Ney chocou e encantou o país em 1973."},
+  {q:"“Acabou Chorare” (1972), um dos discos mais importantes da música brasileira, é de qual grupo?", o:["Novos Baianos","Secos & Molhados","Mutantes","Paralamas do Sucesso"], c:"No grupo estavam Baby Consuelo, Moraes Moreira, Pepeu Gomes e Paulinho Boca de Cantor."},
+  {q:"Quem era a vocalista do Kid Abelha?", o:["Paula Toller","Marina Lima","Fernanda Abreu","Rita Lee"], c:"A banda emplacou sucessos como “Como Eu Quero” e “Fixação” nos anos 80."},
+  {q:"Quem gravou “Como uma Onda” em 1983?", o:["Lulu Santos","Ritchie","Lobão","Marcelo Nova"], c:"A música, de Lulu Santos e Nelson Motta, virou um dos hinos dos anos 80."},
+  {q:"Quem cantava “Menina Veneno”?", o:["Ritchie","Lulu Santos","Paulo Ricardo","Evandro Mesquita"], c:"Ritchie é inglês, mudou-se para o Brasil e estourou com essa música em 1983."},
+  {q:"Quem era o vocalista dos Paralamas do Sucesso?", o:["Herbert Vianna","Renato Russo","Dinho Ouro Preto","Nasi"], c:"A banda emplacou “Meu Erro”, “Óculos” e “Alagados” nos anos 80."},
+  {q:"“Sonífera Ilha” e “Flores” são de qual banda?", o:["Titãs","Legião Urbana","Ira!","Capital Inicial"], c:"Os Titãs chegaram a ter oito integrantes ao mesmo tempo, vários deles cantando."},
+  {q:"Qual cantora estourou com “Festa do Interior” em 1981?", o:["Gal Costa","Elba Ramalho","Baby Consuelo","Fafá de Belém"], c:"A música é de Moraes Moreira e Abel Silva e fez sucesso no disco “Fantasia”."},
+  {q:"Quem cantava “Detalhes” (1971)?", o:["Roberto Carlos","Erasmo Carlos","Fábio Jr.","Agnaldo Timóteo"], c:"É uma das canções mais regravadas de Roberto, composta com o parceiro Erasmo."}
+];
+const FRASES = [
+  "Bom dia! Que o seu café seja forte e o seu dia, abençoado.",
+  "Bom dia, flor do dia! Hoje é dia de sorrir à toa.",
+  "Que Deus abençoe o seu dia e encha a sua casa de alegria.",
+  "Acorda, que hoje a vida é novela e você é a protagonista!",
+  "Bom dia! Mais um capítulo lindo começando agora.",
+  "Que hoje não falte café, fé e música boa.",
+  "Recordar é viver, e viver ao seu lado é uma alegria. Bom dia!",
+  "Um bom dia cheio de luz, paz e saudade boa."
+];
+const SITE = "https://ceduardomd-bot.github.io/repository1/recordar/"; // troque pelo endereço definitivo
+const LAUNCH = new Date(2026, 11, 7);  // dia do desafio nº 1
+const PER_DAY = 5;
+
+// ===== utilidades =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rng = seed => { let s = (Math.abs(seed) % 2147483646) + 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+const shuffle = (arr, seed) => { const r = rng(seed), a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const keyOf = d => d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+const now = new Date();
+const DAY = Math.max(0, Math.round((midnight(now) - LAUNCH) / 864e5));
+const KEY = keyOf(now);
+const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+
+// ===== perguntas do dia: alterna 3 novelas + 2 músicas e 2 + 3, percorrendo os bancos sem repetir =====
+const nov = shuffle(NOV.map(x => ({...x, cat:"Novela"})), 7);
+const mus = shuffle(MUS.map(x => ({...x, cat:"Música"})), 11);
+const novStart = 2 * DAY + Math.ceil(DAY / 2), musStart = 2 * DAY + Math.floor(DAY / 2);
+const order = DAY % 2 ? "MNMNM" : "NMNMN";
+let ni = 0, mi = 0;
+const QS = [...order].map((t, i) => {
+  const src = t === "N" ? nov[(novStart + ni++) % nov.length] : mus[(musStart + mi++) % mus.length];
+  const perm = shuffle([0, 1, 2, 3], DAY * 31 + i + 1);
+  return {...src, opts: perm.map(j => src.o[j]), right: perm.indexOf(0)};
+});
+
+// ===== estado =====
+let S = {key: KEY, ans: [], cur: 0, counted: false};
+let ST = {streak: 0, best: 0, played: 0, last: null};
+try {
+  const d = JSON.parse(localStorage.getItem("rv-day") || "null");
+  if (d && d.key === KEY) S = d;
+  ST = {...ST, ...JSON.parse(localStorage.getItem("rv-stats") || "{}")};
+} catch (e) {}
+const save = () => { try { localStorage.setItem("rv-day", JSON.stringify(S)); localStorage.setItem("rv-stats", JSON.stringify(ST)); } catch (e) {} };
+const score = () => S.ans.filter((a, i) => a === QS[i].right).length;
+const dots = () => S.ans.map((a, i) => a === QS[i].right ? "🟩" : "🟥").join("");
+const TITULOS = ["Hoje deu branco! Amanhã tem revanche.", "Tava assistindo o outro canal, né?", "Tá precisando de uma reprise…", "Boa de auditório! Amanhã dá pra mais.", "Tia noveleira de carteirinha!", "Rainha das oito! Sabe tudo de novela e música."];
+const shareText = () => `Recordar é Viver nº ${DAY + 1} 📺🎶\nAcertei ${score()} de ${PER_DAY}! ${dots()}\n${TITULOS[score()]}\nDuvido você bater! 👉 ${SITE}`;
+
+// ===== tela =====
+const screen = $("#screen");
+function render() {
+  $("#day").textContent = "Desafio nº " + (DAY + 1);
+  $("#lights").innerHTML = QS.map((q, i) => `<i class="${i < S.ans.length ? (S.ans[i] === q.right ? "ok" : "no") : i === S.cur ? "now" : ""}"></i>`).join("");
+  $("#k1").style.setProperty("--r", (S.cur * 60 - 120) + "deg");
+  $("#k2").style.setProperty("--r", (score() * 60 - 150) + "deg");
+  if (S.cur >= PER_DAY) return renderEnd();
+  const q = QS[S.cur], done = S.ans.length > S.cur, a = S.ans[S.cur];
+  screen.innerHTML = `
+    <div class="top"><span class="chip ${q.cat === "Música" ? "mus" : ""}">${q.cat}</span><span>Pergunta ${S.cur + 1} de ${PER_DAY}</span></div>
+    <p class="q">${esc(q.q)}</p>
+    <div class="opts">${q.opts.map((o, i) => `<button type="button" class="opt ${done ? (i === q.right ? "right" : i === a ? "wrong" : "dim") : ""}" data-i="${i}" ${done ? "disabled" : ""}><b>${"ABCD"[i]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+    ${done ? `<div class="fact ${a === q.right ? "" : "no"}"><strong>${a === q.right ? "Acertou!" : "Quase! Era “" + esc(q.opts[q.right]) + "”"}</strong>${esc(q.c)}</div>
+    <div class="row"><button type="button" class="btn" id="next">${S.cur + 1 < PER_DAY ? "Próxima pergunta" : "Ver meu resultado"}</button></div>` : ""}`;
+  $("#bd").hidden = true;
+}
+function renderEnd() {
+  const sc = score();
+  screen.innerHTML = `
+    <div class="top"><span class="chip">Resultado de hoje</span><span>Desafio nº ${DAY + 1}</span></div>
+    <p class="score">${sc} de ${PER_DAY}</p>
+    <p class="title">${TITULOS[sc]}</p>
+    <p class="dots" aria-label="${sc} acertos">${dots()}</p>
+    <div class="stats">
+      <div><b>${ST.streak}</b>dias seguidos</div>
+      <div><b>${ST.played}</b>dias jogados</div>
+      <div><b>${ST.best}</b>melhor sequência</div>
+    </div>
+    <div class="row">
+      <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(shareText())}" target="_blank" rel="noopener">Mandar resultado no WhatsApp</a>
+      <button type="button" class="btn alt" id="copy">Copiar resultado</button>
+    </div>
+    <div id="copyBox"></div>
+    <p class="next">Novo desafio em <span id="cd">--:--:--</span></p>
+    <details><summary>Ver as respostas de hoje</summary><ol>${QS.map(q => `<li>${esc(q.q)} <strong>${esc(q.opts[q.right])}</strong></li>`).join("")}</ol></details>`;
+  $("#bd").hidden = false;
+  startCard();
+  tick();
+}
+function answer(i) {
+  if (S.ans.length > S.cur) return;
+  S.ans.push(i);
+  if (S.ans.length === PER_DAY && !S.counted) {
+    S.counted = true;
+    ST.streak = ST.last === keyOf(yesterday) ? ST.streak + 1 : 1;
+    ST.best = Math.max(ST.best, ST.streak);
+    ST.played += 1;
+    ST.last = KEY;
+  }
+  save(); render();
+  const nb = $("#next"); if (nb) nb.focus({preventScroll: true});
+}
+screen.addEventListener("click", e => {
+  const o = e.target.closest(".opt");
+  if (o && !o.disabled) return answer(+o.dataset.i);
+  if (e.target.closest("#next")) { S.cur++; save(); render(); screen.scrollIntoView({block: "nearest", behavior: "smooth"}); const f = screen.querySelector(".opt,.btn"); if (f) f.focus({preventScroll: true}); return; }
+  if (e.target.closest("#copy")) copyResult();
+});
+function copyResult() {
+  const t = shareText(), box = $("#copyBox");
+  const fallback = () => { box.innerHTML = `<p class="next">Não deu para copiar sozinho. Segure o texto abaixo e copie:</p><textarea rows="5" readonly id="copyTxt"></textarea>`; $("#copyTxt").value = t; };
+  try { navigator.clipboard.writeText(t).then(() => { box.innerHTML = `<p class="next">Copiado! Agora é só colar no grupo.</p>`; }, fallback); } catch (e) { fallback(); }
+}
+function tick() {
+  const el = $("#cd"); if (!el) return;
+  const n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+  if (keyOf(n) !== KEY) { el.parentNode.innerHTML = `Já tem desafio novo! <button type="button" class="btn" onclick="location.reload()">Jogar agora</button>`; return; }
+  const s = Math.floor((next - n) / 1000), p = v => String(v).padStart(2, "0");
+  el.textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`;
+}
+setInterval(tick, 1000);
+
+// ===== cartão de bom dia animado =====
+const cv = $("#cv"), cx = cv.getContext("2d"), card = $("#card"), note = $("#cardNote");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let frase = DAY % FRASES.length, raf = 0, running = false, prepared = null;
+const R = rng(99), SPK = [];
+while (SPK.length < 44) {
+  const x = R() * 1080, y = R() * 1080;
+  if ((y > 70 && y < 250 && x > 120 && x < 960) || (y > 560 && y < 900 && x > 90 && x < 990)) continue;
+  SPK.push({x, y, s: 10 + R() * 18, p: R() * 6.28});
+}
+const FLW = [{x:125,y:985,r:118,c:0},{x:965,y:990,r:138,c:1},{x:55,y:820,r:62,c:1},{x:1035,y:805,r:58,c:0},{x:300,y:1080,r:70,c:1},{x:790,y:1085,r:66,c:0}];
+const circle = (x, y, r) => { cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill(); };
+function sunflower(f, rot) {
+  cx.save(); cx.translate(f.x, f.y); cx.rotate(rot);
+  for (let i = 0; i < 16; i++) { cx.rotate(Math.PI / 8); cx.fillStyle = i % 2 ? "#ffb703" : "#ffd23f"; cx.beginPath(); cx.ellipse(0, -f.r * .62, f.r * .19, f.r * .44, 0, 0, Math.PI * 2); cx.fill(); }
+  cx.fillStyle = f.c ? "#6b3a1e" : "#7a4322"; circle(0, 0, f.r * .38);
+  cx.fillStyle = "#3f1f0d"; for (let i = 0; i < 18; i++) { const a = i * 2.4, d = f.r * .3 * Math.sqrt(i / 18); circle(Math.cos(a) * d, Math.sin(a) * d, f.r * .035); }
+  cx.restore();
+}
+function sparkle(x, y, s) {
+  cx.beginPath(); cx.moveTo(x, y - s);
+  cx.quadraticCurveTo(x, y, x + s, y); cx.quadraticCurveTo(x, y, x, y + s);
+  cx.quadraticCurveTo(x, y, x - s, y); cx.quadraticCurveTo(x, y, x, y - s); cx.fill();
+}
+function wrap(text, maxW) {
+  const words = text.split(" "), lines = []; let l = "";
+  for (const w of words) { const t = l ? l + " " + w : w; if (cx.measureText(t).width > maxW && l) { lines.push(l); l = w; } else l = t; }
+  lines.push(l); return lines;
+}
+function draw(t) {
+  const g = cx.createLinearGradient(0, 0, 0, 1080);
+  g.addColorStop(0, "#ff6fa5"); g.addColorStop(.55, "#ff9b42"); g.addColorStop(1, "#ffd35c");
+  cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1080);
+  cx.save(); cx.translate(540, 480); cx.rotate(t * .15); cx.fillStyle = "rgba(255,255,255,.17)";
+  for (let i = 0; i < 14; i++) { cx.rotate(Math.PI * 2 / 14); cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-70, -820); cx.lineTo(70, -820); cx.closePath(); cx.fill(); }
+  cx.restore();
+  const sg = cx.createRadialGradient(540, 480, 20, 540, 480, 180);
+  sg.addColorStop(0, "#fff8c2"); sg.addColorStop(1, "#ffc21f"); cx.fillStyle = sg; circle(540, 480, 168 + Math.sin(t * 2) * 7);
+  cx.textAlign = "center"; cx.lineJoin = "round";
+  cx.font = "150px Righteous, sans-serif"; cx.lineWidth = 24; cx.strokeStyle = "#b42a63"; cx.strokeText("Bom dia!", 540, 215);
+  cx.fillStyle = "#fff"; cx.fillText("Bom dia!", 540, 215);
+  cx.fillStyle = "rgba(255,255,255,.93)"; cx.beginPath(); cx.roundRect(100, 575, 880, 310, 44); cx.fill();
+  cx.font = "800 46px Nunito, sans-serif"; cx.fillStyle = "#4a2410";
+  const lines = wrap(FRASES[frase], 790).slice(0, 3), y0 = 655 + (3 - lines.length) * 29;
+  lines.forEach((l, i) => cx.fillText(l, 540, y0 + i * 58));
+  cx.font = "900 36px Nunito, sans-serif"; cx.fillStyle = "#c2185b";
+  cx.fillText(`Hoje acertei ${score()} de ${PER_DAY} no Recordar é Viver!`, 540, 850, 840);
+  FLW.forEach((f, i) => sunflower(f, t * .25 * (i % 2 ? 1 : -1)));
+  cx.fillStyle = "#fff";
+  SPK.forEach(p => { const s = p.s * (.55 + .45 * Math.sin(t * 3 + p.p)); sparkle(p.x, p.y, s); });
+  cx.font = "800 30px Nunito, sans-serif"; cx.fillStyle = "#5a2a12"; cx.fillText("Jogue também: Recordar é Viver", 540, 1045);
+}
+function loop(ts) { draw(ts / 1000); raf = requestAnimationFrame(loop); }
+async function startCard() {
+  try { await Promise.all([document.fonts.load("150px Righteous"), document.fonts.load("800 46px Nunito"), document.fonts.load("900 36px Nunito")]); } catch (e) {}
+  if (still) { draw(1); return; }
+  if (!running) { running = true; raf = requestAnimationFrame(loop); }
+}
+function clearStill() { const im = card.querySelector("img"); if (im) im.remove(); prepared = null; $("#sendCard").textContent = "Enviar no WhatsApp"; note.textContent = ""; }
+function showStill() {
+  clearStill();
+  const im = new Image(); im.alt = "Cartão de bom dia para salvar"; im.src = cv.toDataURL("image/png"); card.appendChild(im);
+  note.textContent = "Toque e segure na imagem para salvar ou compartilhar. Depois é só mandar no WhatsApp junto com o resultado.";
+}
+const canShareFile = f => { try { return !!(navigator.canShare && navigator.canShare({files: [f]})); } catch (e) { return false; } };
+const videoType = () => window.MediaRecorder && cv.captureStream ? ["video/mp4;codecs=avc1", "video/mp4"].find(m => MediaRecorder.isTypeSupported(m)) : null;
+function record(type) {
+  return new Promise((ok, fail) => {
+    const rec = new MediaRecorder(cv.captureStream(30), {mimeType: type, videoBitsPerSecond: 4e6}), parts = [];
+    rec.ondataavailable = e => e.data.size && parts.push(e.data);
+    rec.onstop = () => ok(new Blob(parts, {type: "video/mp4"}));
+    rec.onerror = fail;
+    if (!running) { running = true; raf = requestAnimationFrame(loop); }
+    rec.start(); setTimeout(() => rec.stop(), 4000);
+  });
+}
+async function share(file) {
+  try { await navigator.share({files: [file], text: shareText()}); note.textContent = "Enviado! Que a tia mais animada vença."; }
+  catch (e) { if (e && e.name !== "AbortError") showStill(); }
+}
+$("#sendCard").addEventListener("click", async () => {
+  if (prepared) return share(prepared);
+  const vt = videoType();
+  if (!still && vt && canShareFile(new File([""], "a.mp4", {type: "video/mp4"}))) {
+    const b = $("#sendCard"); b.disabled = true; note.textContent = "Gravando o cartão animado (4 segundos)…";
+    try { prepared = new File([await record(vt)], "bom-dia.mp4", {type: "video/mp4"}); b.textContent = "Pronto! Toque para enviar"; note.textContent = "O vídeo está pronto."; }
+    catch (e) { showStill(); }
+    b.disabled = false; return;
+  }
+  try {
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    const f = new File([blob], "bom-dia.png", {type: "image/png"});
+    if (canShareFile(f)) return share(f);
+  } catch (e) {}
+  showStill();
+});
+$("#newPhrase").addEventListener("click", () => { frase = (frase + 1) % FRASES.length; clearStill(); if (still || !running) draw(1); });
+
+// ===== início =====
+function start(data) {
+  if (data && data.S && data.S.key === KEY) { S = data.S; ST = data.ST || ST; }
+  render();
+}
+window.claude?.hot?.snapshot?.(() => ({S, ST}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

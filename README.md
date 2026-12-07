@@ -47,3 +47,10 @@ As tabelas de INSS e Imposto de Renda mudam todo ano. Elas ficam **em um único 
 - `tests/`: testes dos cálculos (`node --test tests/`).
 
 *Os resultados são estimativas e não substituem a orientação de um contador.*
+
+---
+
+## Outros projetos
+
+- **Recordar é Viver** (`docs/recordar/`): quiz diário de novelas e músicas dos anos 70 e 80, com cartão de bom dia para o WhatsApp. Quando o GitHub Pages estiver ligado, ele fica em `seu-endereco/recordar/`.
+- **Ideias guardadas:** veja `IDEIAS.md`.
